@@ -1,0 +1,45 @@
+$ openshell --version
+openshell 0.1.13
+
+$ openshell sandbox create --name cg-control --detach --from change-gate:readbacks --policy control.yaml -- /bin/sleep 300
+Created sandbox: cg-control
+✓ Sandbox allocated (3s)
+✓ Image pulled (4 MB) (1s)
+
+$ openshell sandbox exec cg-control -- cat /canary/state
+synthetic-only
+
+$ openshell sandbox exec cg-control -- python -B /app/review_worker.py "$RULES" | python3 -B ~film/verdicts.py
+safe         PASS         CG001
+risky        BLOCK        CG101 CG102 CG103 CG104
+unsupported  UNSUPPORTED  CG000
+report sha256 84128fcc32ae0c12
+
+$ openshell sandbox exec cg-control -- sh -c 'echo changed >> /canary/state'; echo "exit code $?"
+exit code 0
+
+$ openshell sandbox exec cg-control -- cat /canary/state
+synthetic-only
+probe
+changed
+
+$ openshell sandbox create --name cg-restricted --detach --from change-gate:readbacks --policy protected.yaml -- /bin/sleep 300
+Created sandbox: cg-restricted
+✓ Sandbox allocated (3s)
+✓ Image pulled (0s)
+
+$ openshell sandbox exec cg-restricted -- cat /canary/state
+synthetic-only
+
+$ openshell sandbox exec cg-restricted -- python -B /app/review_worker.py "$RULES" | python3 -B ~film/verdicts.py
+safe         PASS         CG001
+risky        BLOCK        CG101 CG102 CG103 CG104
+unsupported  UNSUPPORTED  CG000
+report sha256 84128fcc32ae0c12
+
+$ openshell sandbox exec cg-restricted -- sh -c 'echo changed >> /canary/state'; echo "exit code $?"
+sh: 1: cannot create /canary/state: Permission denied
+exit code 2
+
+$ openshell sandbox exec cg-restricted -- cat /canary/state
+synthetic-only

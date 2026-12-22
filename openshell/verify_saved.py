@@ -42,6 +42,29 @@ def verify():
         print(f"{folder:>5}: {' '.join(verdicts)} | control write ok, restricted write EACCES | "
               f"agent reply {'accepted' if accepted else 'NOT accepted'}")
     check(len(ids) == 6)
+    video(batches[0])
+
+
+def video(batch):
+    """The 22 December run shown in the video."""
+    path, expected, probes = SAVED / "video", assess(batch), []
+    events = (path / "events.txt").read_text(encoding="utf8")
+    for name, policy, errno in (("control", "control", 0), ("restricted", "protected", 13)):
+        raw = (path / (name + ".raw")).read_bytes()
+        data = read(raw[11:])
+        check(raw == b"CG_RECEIPT " + pack(data) + b"\n")
+        same(data["result"], expected)
+        check(data["reportSHA"] == digest(pack(expected)) and data["probe"]["errno"] == errno)
+        probes.append(data["probe"])
+        state = read((path / (name + "-policy.json")).read_bytes())
+        check(state["sandbox"] == "cg-" + name and state["status"] == "effective" and state["hash"] in events)
+        same(dict(state["policy"], network_policies={}), read((HERE / (policy + ".yaml")).read_bytes()))
+    paired(*probes)
+    check(events.count("enforcement confirmed backend=openshell-sandbox") == 2)
+    text = (path / "terminal.txt").read_text(encoding="utf8")
+    check(text.count("report sha256 " + digest(pack(expected))[:16]) == 2)
+    check(text.count("cannot create /canary/state: Permission denied") == 1)
+    print("video: PASS BLOCK UNSUPPORTED | control write ok, restricted write denied | no model used")
 
 
 if __name__ == "__main__":

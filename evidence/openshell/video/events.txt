@@ -1,0 +1,4 @@
+[1797961918.460] [sandbox] [INFO ] [openshell_supervisor] Isolation boundary enforcement confirmed backend=openshell-sandbox
+[1797961918.569] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:1] [hash:4816c5ef9c9c53f4645a96fc55693dca24455d1e70ef4c5202fc09dab1f45c34]
+[1797961933.438] [sandbox] [INFO ] [openshell_supervisor] Isolation boundary enforcement confirmed backend=openshell-sandbox
+[1797961933.514] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:1] [hash:22eb38f0e42c42c450c5f863c652b360a2b4e88707fd6baffbc9f8c0b31ca4eb]

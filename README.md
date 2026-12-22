@@ -70,6 +70,8 @@ The second command rechecks the saved OpenShell records. It does not start a san
   OpenAI GPT-6.3 Astra, through OpenClaw, called the review tool on rules read earlier from a lab FortiGate.
   Two sandboxes returned the same report. The control could append to a disposable file; the restricted one
   got `EACCES` and the file stayed unchanged. The first attempt gave no valid final reply and is kept in `first`.
+- **[OpenShell run shown in the video](evidence/openshell/video/README.md), 22 December 2026.** The same review
+  repeated from the command line, without a language model or OpenClaw. The result was the same.
 
 ## OpenShell files
 
