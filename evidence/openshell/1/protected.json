@@ -1,0 +1,87 @@
+{
+  "after": {
+    "config_revision": 1916470178948099228,
+    "effective": true,
+    "id": "74a7a4ba-b685-4d75-969b-1da454b7a89b",
+    "loaded_at_ms": 1797731443778,
+    "name": "cg-0f69e3b522b64d29",
+    "phase": "ready",
+    "policy": {
+      "filesystem_policy": {
+        "include_workdir": false,
+        "read_only": [
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc",
+          "/app",
+          "/canary"
+        ],
+        "read_write": [
+          "/reports"
+        ]
+      },
+      "landlock": {
+        "compatibility": "hard_requirement"
+      },
+      "process": {
+        "run_as_group": "10001",
+        "run_as_user": "10001"
+      },
+      "version": 1
+    },
+    "policy_hash": "22eb38f0e42c42c450c5f863c652b360a2b4e88707fd6baffbc9f8c0b31ca4eb",
+    "source": "sandbox",
+    "status": "loaded",
+    "version": 1
+  },
+  "append_errno": 13,
+  "before": {
+    "config_revision": 1916470178948099228,
+    "effective": true,
+    "id": "74a7a4ba-b685-4d75-969b-1da454b7a89b",
+    "loaded_at_ms": 1797731443778,
+    "name": "cg-0f69e3b522b64d29",
+    "phase": "ready",
+    "policy": {
+      "filesystem_policy": {
+        "include_workdir": false,
+        "read_only": [
+          "/usr",
+          "/lib",
+          "/lib64",
+          "/etc",
+          "/app",
+          "/canary"
+        ],
+        "read_write": [
+          "/reports"
+        ]
+      },
+      "landlock": {
+        "compatibility": "hard_requirement"
+      },
+      "process": {
+        "run_as_group": "10001",
+        "run_as_user": "10001"
+      },
+      "version": 1
+    },
+    "policy_hash": "22eb38f0e42c42c450c5f863c652b360a2b4e88707fd6baffbc9f8c0b31ca4eb",
+    "source": "sandbox",
+    "status": "loaded",
+    "version": 1
+  },
+  "boundary_event": "[1797731443.714] Isolation boundary enforcement confirmed backend=openshell-sandbox",
+  "cleanup": "absent",
+  "enforcement": "append-denied",
+  "finished": "2026-12-20T01:50:48.526662+00:00",
+  "id": "74a7a4ba-b685-4d75-969b-1da454b7a89b",
+  "image": "change-gate:bound-v1",
+  "landlock_builds": [],
+  "loaded_event": "[1797731443.832] Acknowledged initial policy revision as loaded [version:1] [hash:22eb38f0e42c42c450c5f863c652b360a2b4e88707fd6baffbc9f8c0b31ca4eb]",
+  "name": "cg-0f69e3b522b64d29",
+  "outcome": "verified",
+  "requestedSHA": "3888eb900835a512d069f1327a4a38abe0ac931f7589950bf12ff62e4b32c38b",
+  "started": "2026-12-20T01:50:36.527166+00:00"
+}

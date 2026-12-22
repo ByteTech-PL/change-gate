@@ -1,0 +1,233 @@
+{
+ "schema": "change-gate-live-run/1",
+ "date": "2026-12-22",
+ "versions": {
+  "fortios": "7.6.9 build 3752",
+  "openclaw": "2026.12.14",
+  "zabbix": "7.0"
+ },
+ "flow": {
+  "src": "10.247.62.3",
+  "dst": "10.247.63.3",
+  "port": 10051,
+  "ingress": "port2",
+  "egress": "port3",
+  "rule": 9051
+ },
+ "operator": "automated lab script, not a human",
+ "model_inference_calls": 0,
+ "openshell": "not part of this run",
+ "vendor": {
+  "url": "https://www.zabbix.com/documentation/7.0/en/manual/installation/requirements",
+  "sha256": "c941b76322340874f9f6ad6559815a08d892667f7cba147c1a4efcd250978d2b"
+ },
+ "verdicts": [
+  "PROPOSE",
+  "BLOCK",
+  "APPROVE",
+  "CONFIG_VERIFIED"
+ ],
+ "reads": [
+  {
+   "read": 1,
+   "started": "2026-12-22T12:28:50.226Z",
+   "ended": "2026-12-22T12:28:50.932Z",
+   "sha256": "d8ddfdd0a99fde9d4a87e5becdf7e69729c7b3afc19f7575d92b46dfc14cd737",
+   "tables": {
+    "policy": 0,
+    "address": 13,
+    "addrgrp": 2,
+    "service": 88,
+    "servicegrp": 4,
+    "vip": 0,
+    "central_snat": 0,
+    "dos": 0,
+    "interface": 8,
+    "zone": 0,
+    "static_route": 0,
+    "policy_route": 0
+   },
+   "policies": []
+  },
+  {
+   "read": 2,
+   "started": "2026-12-22T12:28:56.154Z",
+   "ended": "2026-12-22T12:28:56.862Z",
+   "sha256": "a480e93b23062fa1b9f28e6f97cad4fa1217ec96885a9668a9b0b39953c15009",
+   "tables": {
+    "policy": 1,
+    "address": 15,
+    "addrgrp": 2,
+    "service": 89,
+    "servicegrp": 4,
+    "vip": 0,
+    "central_snat": 0,
+    "dos": 0,
+    "interface": 8,
+    "zone": 0,
+    "static_route": 0,
+    "policy_route": 0
+   },
+   "policies": [
+    {
+     "id": 9051,
+     "status": "disable",
+     "action": "accept"
+    }
+   ]
+  },
+  {
+   "read": 3,
+   "started": "2026-12-22T12:29:06.077Z",
+   "ended": "2026-12-22T12:29:06.812Z",
+   "sha256": "600f9f8c97a28b9a5fdd9e6d87af0d832343afca575d90bd54dbb264239d572f",
+   "tables": {
+    "policy": 1,
+    "address": 15,
+    "addrgrp": 2,
+    "service": 89,
+    "servicegrp": 4,
+    "vip": 0,
+    "central_snat": 0,
+    "dos": 0,
+    "interface": 8,
+    "zone": 0,
+    "static_route": 0,
+    "policy_route": 0
+   },
+   "policies": [
+    {
+     "id": 9051,
+     "status": "disable",
+     "action": "accept"
+    }
+   ]
+  },
+  {
+   "read": 4,
+   "started": "2026-12-22T12:29:54.760Z",
+   "ended": "2026-12-22T12:29:55.586Z",
+   "sha256": "0e9d4f4846a7802a7e93d8b90f0c94db806dfcc361b9746c87970f4c6008ce8d",
+   "tables": {
+    "policy": 1,
+    "address": 15,
+    "addrgrp": 2,
+    "service": 89,
+    "servicegrp": 4,
+    "vip": 0,
+    "central_snat": 0,
+    "dos": 0,
+    "interface": 8,
+    "zone": 0,
+    "static_route": 0,
+    "policy_route": 0
+   },
+   "policies": [
+    {
+     "id": 9051,
+     "status": "enable",
+     "action": "accept"
+    }
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "at": "2026-12-22T12:28:50.936+00:00",
+   "step": "openclaw reply",
+   "verdict": "PROPOSE"
+  },
+  {
+   "at": "2026-12-22T12:28:55.829+00:00",
+   "step": "operator pasted disabled rule with a deliberate mistake"
+  },
+  {
+   "at": "2026-12-22T12:28:56.868+00:00",
+   "step": "openclaw reply",
+   "verdict": "BLOCK"
+  },
+  {
+   "at": "2026-12-22T12:28:59.353+00:00",
+   "step": "operator corrected the object"
+  },
+  {
+   "at": "2026-12-22T12:29:06.817+00:00",
+   "step": "openclaw reply",
+   "verdict": "APPROVE"
+  },
+  {
+   "at": "2026-12-22T12:29:15.985+00:00",
+   "step": "zabbix agent negative-start"
+  },
+  {
+   "at": "2026-12-22T12:29:52.968+00:00",
+   "step": "zabbix agent negative-stop"
+  },
+  {
+   "at": "2026-12-22T12:29:54.466+00:00",
+   "step": "operator enabled rule"
+  },
+  {
+   "at": "2026-12-22T12:29:55.592+00:00",
+   "step": "openclaw reply",
+   "verdict": "CONFIG_VERIFIED"
+  },
+  {
+   "at": "2026-12-22T12:30:12.197+00:00",
+   "step": "zabbix agent positive-start"
+  },
+  {
+   "at": "2026-12-22T12:30:40.162+00:00",
+   "step": "zabbix agent positive-stop"
+  }
+ ],
+ "deny_trace": [
+  "2026-12-22 04:29:15 id=65308 trace_id=1 func=fw_forward_handler line=850 msg=\"Denied by forward policy check (policy 0)\""
+ ],
+ "allow_trace": [
+  "2026-12-22 04:30:12 id=65308 trace_id=7 func=fw_forward_handler line=1014 msg=\"Allowed by Policy-9051:\""
+ ],
+ "zabbix_disabled": {
+  "cutoff_epoch": 1797942549,
+  "server_epoch": 1797942594,
+  "outcome": "NO_FRESH_ACTIVE_VALUE",
+  "host": "cg-zbx-agent",
+  "key": "agent.ping",
+  "item_type": 7,
+  "latest_epoch": null,
+  "sample_epoch": null,
+  "sample_value": null
+ },
+ "zabbix_enabled": {
+  "cutoff_epoch": 1797942605,
+  "server_epoch": 1797942639,
+  "outcome": "FRESH_ACTIVE_VALUE",
+  "host": "cg-zbx-agent",
+  "key": "agent.ping",
+  "item_type": 7,
+  "latest_epoch": 1797942637,
+  "sample_epoch": 1797942612,
+  "sample_value": 1
+ },
+ "browser_non_get_requests_stopped": 11,
+ "in_run_cleanup": {
+  "openclaw": "OK",
+  "restricted browser": "OK",
+  "firewall restored to baseline": "FAILED",
+  "guest access agent": "OK",
+  "guest access server": "OK",
+  "routes and tags": "OK",
+  "metadata": "OK",
+  "stop VMs": "OK",
+  "final readback": "OK"
+ },
+ "private_sha256": {
+  "result.json": "dd046dd8bc4986b3a60251279ed6b35f073f2597aeeededff40628963c913cb1",
+  "events.jsonl": "dc7ad7068c5cacfd1c73bd2992d1f9de906a3105c51b7ea093345877e2de5559",
+  "flow-trace.txt": "c7a82c44bddb5ee23660a46e0067ca8e02a834257ae0d569c3e0f43a4d85e1c2",
+  "openclaw-0.png": "25dc47fa6840abfc785cd2e8e6eee09ca5315d34b54505f9dd6bfb4c14f7a223",
+  "openclaw-1.png": "a063bb13d09bf10505e319ca19a77bdc0fdb1a2e93ca273f54db643e1623abb6",
+  "openclaw-2.png": "480e9f4ed180e84a25556ad38cd66ccd9c95f10ce544ce5d69c350602ebdafe4",
+  "openclaw-3.png": "b48ba5d6f5064ddfd3b2d8cfb99d1b9fc7e1e39262b8b9ba62122a003ae2e1cb"
+ }
+}

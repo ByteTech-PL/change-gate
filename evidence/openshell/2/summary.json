@@ -1,0 +1,30 @@
+{
+  "checked": "2026-12-20T01:48:44.594724+00:00",
+  "images": {
+    "cg-42b409aeb536438b": {
+      "config": "sha256:aabe0d9d53178d9f6061721e0952b955f51ab12b3723afae67eef38d7d2c4a8e",
+      "pod": "default--cg-42b409aeb536438b",
+      "time": "2026-12-20T01:48:40.785216+00:00"
+    },
+    "cg-fdc143a3ff4d41f9": {
+      "config": "sha256:aabe0d9d53178d9f6061721e0952b955f51ab12b3723afae67eef38d7d2c4a8e",
+      "pod": "default--cg-fdc143a3ff4d41f9",
+      "time": "2026-12-20T01:48:29.713313+00:00"
+    }
+  },
+  "inventory": [],
+  "result": {
+    "append": [
+      0,
+      13
+    ],
+    "batch": "94322342052203b25a8af59ee0501e04e303f47e9379bdc05e099456c9fe0a3d",
+    "receipt": "bound-f95077edd486a0bf",
+    "round": 2,
+    "verdicts": [
+      "PASS",
+      "BLOCK",
+      "UNSUPPORTED"
+    ]
+  }
+}

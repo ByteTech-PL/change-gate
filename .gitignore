@@ -1,0 +1,4 @@
+node_modules/
+__pycache__/
+lab-state.json
+package-lock.json
